@@ -1,4 +1,4 @@
-"""Planner Orchestration Agent — Fast Downward as the decision layer.
+"""FD Planner Agent — Fast Downward as the decision layer.
 
 This is the planner-driven counterpart to :mod:`cai.agents.orchestration_agent`
 (which lets an LLM orchestrator reason about delegation).  Here the orchestrator
@@ -8,8 +8,9 @@ for a plan toward the objective, and executes that plan through CAI
 specialists.  The LLM does not decide the sequence of actions — the planner
 does.
 
-Select it with ``/agent select planner_orchestration_agent`` or by setting
-``CAI_AGENT_TYPE=planner_orchestration_agent``.
+It is the default entry agent in this fork. Select it explicitly with
+``/agent select fd_planner_agent`` or by setting
+``CAI_AGENT_TYPE=fd_planner_agent``.
 """
 
 from __future__ import annotations
@@ -26,12 +27,12 @@ from cai.util import create_system_prompt_renderer, load_prompt_template
 load_dotenv()
 _cfg = get_config()
 
-_system_prompt = load_prompt_template("prompts/system_planner_orchestration_agent.md")
+_system_prompt = load_prompt_template("prompts/system_fd_planner_agent.md")
 
 _input_guardrails, _output_guardrails = get_security_guardrails()
 
-planner_orchestration_agent = Agent(
-    name="Planner Orchestration Agent",
+fd_planner_agent = Agent(
+    name="FD Planner Agent",
     description=(
         "Fast Downward (PDDL classical planner) as CAI's orchestration layer: the "
         "planner decides the ordered sequence of actions toward the objective and "
@@ -53,12 +54,12 @@ planner_orchestration_agent = Agent(
     model=OpenAIChatCompletionsModel(
         model=_cfg.model,
         openai_client=AsyncOpenAI(),
-        agent_name="Planner Orchestration Agent",
-        agent_type="planner_orchestration_agent",
+        agent_name="FD Planner Agent",
+        agent_type="fd_planner_agent",
     ),
 )
 
 
-def transfer_to_planner_orchestration_agent(**kwargs):  # pylint: disable=W0613
-    """Hand control to the planner orchestration agent."""
-    return planner_orchestration_agent
+def transfer_to_fd_planner_agent(**kwargs):  # pylint: disable=W0613
+    """Hand control to the FD planner agent."""
+    return fd_planner_agent

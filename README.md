@@ -34,7 +34,7 @@
 > * Code: [`src/cai/planning/`](src/cai/planning/) · Domain: [`cyber_ops.pddl`](src/cai/planning/domains/cyber_ops.pddl)
 > * Install the planner: `tools/install_fast_downward.sh`
 > * Use it: `/plan <target> --goal flag` in the REPL, or the
->   `planner_orchestration_agent`.
+>   `fd_planner_agent`.
 > * Docs: [`docs/planning_fast_downward.md`](docs/planning_fast_downward.md)
 
 ---

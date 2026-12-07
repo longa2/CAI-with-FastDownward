@@ -91,17 +91,17 @@ Discovery order: `$CAI_FAST_DOWNWARD` / `$FAST_DOWNWARD` → `fast-downward.py`,
 
 ### As an agent
 
-In this fork the **Planner Orchestration Agent is the default entry agent**, so
+In this fork the **FD Planner Agent is the default entry agent**, so
 just launching `cai` and giving it a goal already routes decisions through Fast
 Downward (it hands the whole problem to the planner rather than planning in
 prose). You can still select it explicitly, or switch back to the original
 LLM-driven routing:
 
 ```bash
-cai                                          # planner is the default
-CAI_AGENT_TYPE=planner_orchestration_agent cai   # explicit
+cai                                   # FD Planner Agent is the default
+CAI_AGENT_TYPE=fd_planner_agent cai   # explicit
 # inside the REPL:
-/agent select planner_orchestration_agent
+/agent select fd_planner_agent
 
 # revert to the original LLM-driven orchestration/routing:
 CAI_AGENT_TYPE=orchestration_agent cai

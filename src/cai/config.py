@@ -27,7 +27,7 @@ AUTO_COMPACT_THRESHOLD_MAX: Final[float] = 0.8
 # the ordered sequence of actions and specialists only execute each step.
 # Override with CAI_AGENT_TYPE=selection_agent (or orchestration_agent) to get
 # the original LLM-driven routing/orchestration.
-DEFAULT_AGENT_TYPE: Final[str] = "planner_orchestration_agent"
+DEFAULT_AGENT_TYPE: Final[str] = "fd_planner_agent"
 ORCHESTRATION_AGENT_TYPE: Final[str] = "orchestration_agent"
 
 
