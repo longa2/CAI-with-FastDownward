@@ -1,7 +1,7 @@
 """``plan_and_execute_operation`` — the planner-orchestration entrypoint tool.
 
-This ``@function_tool`` is what the :mod:`planner orchestration agent
-<cai.agents.planner_orchestration_agent>` calls.  It hands the whole decision
+This ``@function_tool`` is what the :mod:`FD Planner Agent
+<cai.agents.fd_planner_agent>` calls.  It hands the whole decision
 problem to **Fast Downward**: it builds the symbolic state from the targets in
 scope, asks the planner for a plan toward the chosen objective, and executes
 that plan through CAI's specialists — re-planning after every step.  The LLM

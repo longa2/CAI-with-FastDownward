@@ -27,12 +27,14 @@
 > classical PDDL planner searches an explicit cyber-operations domain and
 > decides the ordered sequence of actions, which CAI's specialists then execute
 > (re-planning after each step). The LLM is reduced to executing and sensing
-> individual steps; the strategy is the planner's.
+> individual steps; the strategy is the planner's. **The planner agent is the
+> default entry agent** in this fork (override with
+> `CAI_AGENT_TYPE=orchestration_agent` for the original LLM-driven routing).
 >
 > * Code: [`src/cai/planning/`](src/cai/planning/) · Domain: [`cyber_ops.pddl`](src/cai/planning/domains/cyber_ops.pddl)
 > * Install the planner: `tools/install_fast_downward.sh`
 > * Use it: `/plan <target> --goal flag` in the REPL, or the
->   `planner_orchestration_agent`.
+>   `fd_planner_agent`.
 > * Docs: [`docs/planning_fast_downward.md`](docs/planning_fast_downward.md)
 
 ---
