@@ -41,6 +41,7 @@ nav:
       - Tools: tools.md
       - Handoffs: handoffs.md
       - Multi-Agent Systems: multi_agent.md
+      - Planner Orchestration (Fast Downward): planning_fast_downward.md
 
   - Benchmarking:
       - Overview: benchmarking/overview.md

@@ -195,3 +195,6 @@ bench_results/
 network_scan/
 network_scan.*
 refusal_test_output.log
+
+# Fast Downward vendored build (cai.planning orchestration layer)
+.vendor/
