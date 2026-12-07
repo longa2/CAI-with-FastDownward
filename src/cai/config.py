@@ -22,7 +22,12 @@ _LEGACY_COMPACTED_MEMORY_WARNED = False
 # even if CAI_AUTO_COMPACT_THRESHOLD is set higher (users can still set lower).
 AUTO_COMPACT_THRESHOLD_MAX: Final[float] = 0.8
 
-DEFAULT_AGENT_TYPE: Final[str] = "selection_agent"
+# Default entry agent. This fork uses the Fast Downward planner as the
+# orchestration/decision layer out of the box: the planner (not an LLM) decides
+# the ordered sequence of actions and specialists only execute each step.
+# Override with CAI_AGENT_TYPE=selection_agent (or orchestration_agent) to get
+# the original LLM-driven routing/orchestration.
+DEFAULT_AGENT_TYPE: Final[str] = "planner_orchestration_agent"
 ORCHESTRATION_AGENT_TYPE: Final[str] = "orchestration_agent"
 
 
