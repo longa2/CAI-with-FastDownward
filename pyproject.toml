@@ -178,7 +178,8 @@ exclude = [
 ]
 # Explicitly include pricing data files
 artifacts = [
-    "src/cai/pricings/*.json"
+    "src/cai/pricings/*.json",
+    "src/cai/planning/domains/*.pddl"
 ]
 
 [tool.hatch.build.targets.wheel.sources]

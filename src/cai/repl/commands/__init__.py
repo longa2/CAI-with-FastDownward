@@ -34,6 +34,7 @@ COMMAND_MODULES = [
     'meta_debug',
     'model',
     'parallel',
+    'plan',
     'replay',
     'queue',
     'quickstart',
